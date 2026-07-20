@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;700;800&family=Unbounded:wght@400;500;700;800&family=Orbitron:wght@400;500;600;700;800;900&family=Syncopate:wght@400;700&family=Michroma&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&family=Lexend+Deca:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-cyan: #00f2ff;
+  --color-cyber-pink: #ff007f;
+  --color-cyber-amber: #ffb700;
+  --color-cyber-green: #00ff88;
+  --color-cyber-bg: #030712;
+  
+  --font-orbitron: var(--font-heading, "Outfit", sans-serif);
+  --font-inter: "Inter", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+  --font-sora: "Sora", sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-syne: "Syne", sans-serif;
+  --font-unbounded: "Unbounded", sans-serif;
+  --font-syncopate: "Syncopate", sans-serif;
+  --font-michroma: "Michroma", sans-serif;
+  --font-share-tech: "Share Tech Mono", monospace;
+  --font-space-mono: "Space Mono", monospace;
+  --font-lexend: "Lexend Deca", sans-serif;
+  
+  --animate-scanline: scanline 8s linear infinite;
+  --animate-neon-pulse: neon-pulse 3s ease-in-out infinite;
+  --animate-glow-amber: glow-amber 4s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 242, 255, 0.2), inset 0 0 5px rgba(0, 242, 255, 0.1);
+    border-color: rgba(0, 242, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.5), inset 0 0 10px rgba(0, 242, 255, 0.25);
+    border-color: rgba(0, 242, 255, 0.6);
+  }
+}
+
+@keyframes glow-amber {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 183, 0, 0.15);
+    border-color: rgba(255, 183, 0, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(255, 183, 0, 0.4);
+    border-color: rgba(255, 183, 0, 0.5);
+  }
+}
+
+:root {
+  --background: #030712;
+  --foreground: #f3f4f6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.95);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 255, 0.4);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility base classes */
+.glass-panel {
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-cyan {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 242, 255, 0.15);
+}
+
+.glass-panel-pink {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 0, 127, 0.15);
+}
+
+/* Cyber grid utility */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.scanline::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 100;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+@keyframes marquee-vertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.mask-image-vertical-fade {
+  mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+}
+
+/* Security Restrictions: Disable user selection & image dragging */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+}
+
+/* Print/Screenshot Blackout */
+@media print {
+  body {
+    display: none !important;
+  }
+}
+
+/* Typography custom animations */
+@keyframes pulse-typography {
+  0%, 100% { opacity: 0.85; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.2) drop-shadow(0 0 2px currentColor); }
+}
+
+@keyframes flicker-typography {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 0.99;
+    filter: none;
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.35;
+    filter: drop-shadow(0 0 1px rgba(255,255,255,0.1));
+  }
+}
+
+@keyframes typewriter-typography {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes slide-up-fade-typography {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse-typography {
+  animation: pulse-typography 4s ease-in-out infinite;
+}
+
+.animate-flicker-typography {
+  animation: flicker-typography 5s linear infinite;
+}
+
+.animate-slide-up-fade-typography {
+  animation: slide-up-fade-typography 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-typewriter-typography {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typewriter-typography 2s steps(40, end);
+}
+
+/* Scrollbar hiding utility */
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* Touch interaction improvements for mobile browsers */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Light Theme Variables */
+main[data-theme="light"],
+[data-theme="light"] {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --panel-bg: rgba(255, 255, 255, 0.75);
+  --panel-border: rgba(15, 23, 42, 0.08);
+  --panel-border-cyan: rgba(6, 182, 212, 0.22);
+  --panel-border-pink: rgba(236, 72, 153, 0.22);
+  --scroll-track: #e2e8f0;
+  --scroll-thumb: rgba(15, 23, 42, 0.15);
+  --grid-line: rgba(15, 23, 42, 0.015);
+}
+
+
+/* ─── Light Mode Utility Overrides from Client Site ─── */
+/* Light Theme Variables */
+main[data-theme="light"],
+[data-theme="light"] {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --panel-bg: rgba(255, 255, 255, 0.85);
+  --panel-border: rgba(15, 23, 42, 0.08);
+  --panel-border-cyan: rgba(6, 182, 212, 0.22);
+  --panel-border-pink: rgba(236, 72, 153, 0.22);
+  --scroll-track: #e2e8f0;
+  --scroll-thumb: rgba(15, 23, 42, 0.15);
+  --grid-line: rgba(15, 23, 42, 0.015);
+
+  /* Tailwind CSS v4 variable overrides */
+  --color-black: #ffffff;
+  --color-gray-950: #f8fafc;
+  --color-gray-900: #f1f5f9;
+  --color-gray-800: #e2e8f0;
+  --color-slate-950: #f8fafc;
+  --color-slate-900: #f1f5f9;
+  --color-slate-800: #e2e8f0;
+  --color-zinc-950: #f8fafc;
+  --color-zinc-900: #f1f5f9;
+  --color-zinc-800: #e2e8f0;
+  
+  color: #0f172a !important;
+}
+
+/* Navigation tab buttons (default dark theme) */
+.nav-tab-btn {
+  background-color: transparent;
+  color: #9ca3af; /* gray-400 */
+  border-color: transparent;
+  transition: all 0.3s ease;
+}
+.nav-tab-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #ffffff !important;
+}
+.nav-tab-btn.active {
+  background-color: rgba(6, 182, 212, 0.15) !important;
+  color: #67e8f9 !important; /* cyan-300 */
+  border-color: rgba(34, 211, 238, 0.4) !important; /* cyan-400/40 */
+}
+
+/* ─── Light Mode Utility remaps ─── */
+[data-theme="light"] {
+  /* Navigation tab buttons (light theme) */
+  .nav-tab-btn {
+    background-color: transparent !important;
+    color: #475569 !important; /* slate-600 */
+    border-color: transparent !important;
+  }
+  .nav-tab-btn:hover {
+    background-color: rgba(15, 23, 42, 0.05) !important;
+    color: #0f172a !important; /* slate-900 */
+  }
+  .nav-tab-btn.active {
+    background-color: rgba(6, 182, 212, 0.08) !important;
+    color: #0891b2 !important; /* cyan-600 */
+    border-color: rgba(6, 182, 212, 0.3) !important; /* cyan-400/40 */
+  }
+
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+
+  /* Glassmorphism panel base overrides */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  /* Catch-all background class overrides */
+  [class*="bg-black"],
+  [class*="bg-slate-900"],
+  [class*="bg-slate-950"],
+  [class*="bg-gray-900"],
+  [class*="bg-gray-950"],
+  [class*="bg-neutral-900"],
+  [class*="bg-neutral-950"] {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  /* Specific lighter bg elements */
+  [class*="bg-white/5"],
+  [class*="bg-white/10"],
+  [class*="bg-white/15"],
+  [class*="bg-white/20"] {
+    background-color: rgba(15, 23, 42, 0.03) !important;
+  }
+
+  /* Catch-all border class overrides */
+  [class*="border-white/5"],
+  [class*="border-white/10"],
+  [class*="border-white/15"],
+  [class*="border-white/20"],
+  [class*="border-cyan-400/20"],
+  [class*="border-pink-500/20"] {
+    border-color: rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* Text color overrides */
+  .text-white,
+  .text-gray-100,
+  .text-gray-200,
+  .text-slate-100,
+  .text-slate-200 {
+    color: #0f172a !important; /* dark slate-900 */
+  }
+
+  .text-gray-300,
+  .text-gray-400,
+  .text-slate-300,
+  .text-slate-400 {
+    color: #334155 !important; /* slate-700 */
+  }
+
+  .text-gray-500,
+  .text-slate-500 {
+    color: #64748b !important; /* slate-500 */
+  }
+  
+  /* Text Accents overrides (readability on light background) */
+  .text-cyan-300,
+  .text-cyan-400 {
+    color: #0891b2 !important; /* cyan-600 */
+  }
+  .text-pink-500,
+  .text-pink-400 {
+    color: #db2777 !important; /* pink-600 */
+  }
+  .text-amber-500,
+  .text-amber-400 {
+    color: #b45309 !important; /* amber-700 */
+  }
+  .text-emerald-400,
+  .text-emerald-500 {
+    color: #047857 !important; /* emerald-700 */
+  }
+  
+  /* Interactive elements hover */
+  .hover\:bg-white\/5:hover {
+    background-color: rgba(15, 23, 42, 0.04) !important;
+  }
+  
+  /* Glowing line effect styling under headers */
+  .bg-gradient-to-r.from-transparent.via-cyan-500\/50.to-transparent {
+    background-image: linear-gradient(to right, transparent, rgba(6, 182, 212, 0.3), transparent) !important;
+  }
+
+  /* Dialogs and inputs */
+  input, select, textarea {
+    background-color: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #0f172a !important;
+  }
+  input::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  /* Shadows override for a cleaner, premium design */
+  /* Shadows override for a cleaner, premium design */
+  .shadow-2xl, .shadow-3xl {
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08) !important;
+  }
+}

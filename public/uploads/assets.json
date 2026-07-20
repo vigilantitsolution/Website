@@ -1,0 +1,30 @@
+{
+  "1782922366602-logo-md.webp": {
+    "dominantColor": "#081858",
+    "altText": "Uploaded asset",
+    "tags": [],
+    "width": 1563,
+    "height": 1563,
+    "originalBytes": 889999,
+    "webpBytes": 33304,
+    "srcset": {
+      "thumb": "/uploads/1782922366602-logo-thumb.webp",
+      "md": "/uploads/1782922366602-logo-md.webp",
+      "full": "/uploads/1782922366602-logo-full.webp"
+    }
+  },
+  "1782926552680-logo-md.webp": {
+    "dominantColor": "#081858",
+    "altText": "Uploaded asset",
+    "tags": [],
+    "width": 1563,
+    "height": 1563,
+    "originalBytes": 889999,
+    "webpBytes": 33304,
+    "srcset": {
+      "thumb": "/uploads/1782926552680-logo-thumb.webp",
+      "md": "/uploads/1782926552680-logo-md.webp",
+      "full": "/uploads/1782926552680-logo-full.webp"
+    }
+  }
+}

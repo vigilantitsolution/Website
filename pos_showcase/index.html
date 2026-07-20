@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miracle POS — Point of Sale by Vigilant IT Solution</title>
+  <meta name="description" content="Miracle POS is a next-generation Point of Sale system for hospitality, retail, F&B, and enterprise. Live demo available. Powered by Vigilant IT Solution." />
+  <meta property="og:title" content="Miracle POS — Next-Gen Point of Sale" />
+  <meta property="og:description" content="Enterprise POS for hotels, restaurants, boutiques, and fleet. AI-powered, real-time, zero downtime." />
+  <meta property="og:image" content="https://miracle.vigilantitsolution.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cyan: #06b6d4;
+      --cyan-dim: rgba(6,182,212,0.15);
+      --cyan-glow: 0 0 20px rgba(6,182,212,0.3);
+      --violet: #7c3aed;
+      --emerald: #10b981;
+      --bg: #050d14;
+      --card: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATED GRID BG ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(6,182,212,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6,182,212,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(5,13,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: pulse 2s infinite; }
+    .logo-text { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 13px; color: #fff; letter-spacing: 3px; }
+    .logo-sub { font-size: 10px; color: #64748b; letter-spacing: 2px; font-family: 'Orbitron', monospace; }
+    .header-cta {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .btn-demo {
+      font-family: 'Orbitron', monospace; font-size: 11px; font-weight: 700;
+      background: var(--cyan); color: #000;
+      padding: 10px 22px; border-radius: 8px; border: none;
+      text-decoration: none; cursor: pointer;
+      transition: all .2s; letter-spacing: 1px;
+      box-shadow: 0 0 20px rgba(6,182,212,0.3);
+    }
+    .btn-demo:hover { background: #22d3ee; box-shadow: 0 0 30px rgba(6,182,212,0.5); transform: translateY(-1px); }
+    .btn-wa {
+      font-family: 'Orbitron', monospace; font-size: 11px; font-weight: 700;
+      background: rgba(16,185,129,0.15); color: var(--emerald);
+      padding: 10px 22px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3);
+      text-decoration: none; cursor: pointer; transition: all .2s; letter-spacing: 1px;
+    }
+    .btn-wa:hover { background: rgba(16,185,129,0.25); border-color: var(--emerald); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 80px 40px 60px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cyan-dim); border: 1px solid rgba(6,182,212,0.3);
+      color: var(--cyan); font-size: 11px; font-family: 'Orbitron', monospace;
+      letter-spacing: 2px; padding: 6px 16px; border-radius: 100px;
+      margin-bottom: 32px;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 1.5s infinite; }
+    .hero h1 {
+      font-family: 'Orbitron', monospace; font-weight: 900;
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      line-height: 1.05; letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff 0%, var(--cyan) 60%, #7c3aed 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem); color: #94a3b8;
+      max-width: 680px; line-height: 1.7; margin-bottom: 48px; font-weight: 300;
+    }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 80px; }
+    .btn-primary {
+      font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), #7c3aed);
+      color: #fff; padding: 16px 36px; border-radius: 10px; border: none;
+      text-decoration: none; cursor: pointer; transition: all .25s;
+      letter-spacing: 1px; box-shadow: 0 8px 30px rgba(6,182,212,0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(6,182,212,0.4); }
+    .btn-secondary {
+      font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700;
+      background: transparent; color: #fff;
+      padding: 16px 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+      text-decoration: none; cursor: pointer; transition: all .25s; letter-spacing: 1px;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.4); transform: translateY(-2px); }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Orbitron', monospace; font-size: 2rem; font-weight: 900; color: var(--cyan); }
+    .stat-label { font-size: 12px; color: #64748b; letter-spacing: 1px; margin-top: 4px; }
+
+    /* ── SECTION ── */
+    section { position: relative; z-index: 1; padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 3px;
+      color: var(--cyan); text-transform: uppercase; margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Orbitron', monospace; font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+      font-weight: 900; color: #fff; margin-bottom: 16px; line-height: 1.2;
+    }
+    .section-desc { font-size: 1rem; color: #94a3b8; line-height: 1.8; max-width: 600px; margin-bottom: 60px; }
+
+    /* ── ZONES GRID ── */
+    .zones-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .zone-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; position: relative; overflow: hidden;
+      transition: all .3s;
+    }
+    .zone-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 70%, rgba(6,182,212,0.05));
+      opacity: 0; transition: opacity .3s;
+    }
+    .zone-card:hover { border-color: rgba(6,182,212,0.3); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3), var(--cyan-glow); }
+    .zone-card:hover::before { opacity: 1; }
+    .zone-icon { font-size: 2rem; margin-bottom: 16px; }
+    .zone-id { font-family: 'Orbitron', monospace; font-size: 10px; color: var(--cyan); letter-spacing: 2px; margin-bottom: 8px; }
+    .zone-name { font-family: 'Orbitron', monospace; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .zone-desc { font-size: 13px; color: #64748b; line-height: 1.6; }
+
+    /* ── FEATURES LIST ── */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .feature-item {
+      display: flex; gap: 16px; padding: 24px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      transition: all .3s;
+    }
+    .feature-item:hover { border-color: rgba(6,182,212,0.25); background: rgba(6,182,212,0.04); }
+    .feature-icon {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px;
+      background: var(--cyan-dim); border: 1px solid rgba(6,182,212,0.2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .feature-title { font-weight: 600; color: #fff; margin-bottom: 6px; font-size: 14px; }
+    .feature-desc { font-size: 13px; color: #64748b; line-height: 1.6; }
+
+    /* ── COMPARISON TABLE ── */
+    .comparison-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .comparison-table th { background: rgba(6,182,212,0.08); padding: 16px 20px; text-align: left; font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 2px; color: var(--cyan); border-bottom: 1px solid var(--border); }
+    .comparison-table td { padding: 14px 20px; border-bottom: 1px solid var(--border); font-size: 13px; color: #94a3b8; }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .check { color: var(--emerald); font-size: 16px; }
+    .cross { color: #ef4444; font-size: 16px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      position: relative; z-index: 1;
+      background: linear-gradient(135deg, rgba(6,182,212,0.08) 0%, rgba(124,58,237,0.08) 100%);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 100px 40px; text-align: center;
+    }
+    .cta-banner h2 { font-family: 'Orbitron', monospace; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .cta-banner p { color: #94a3b8; font-size: 1rem; margin-bottom: 40px; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      padding: 40px; text-align: center;
+      border-top: 1px solid var(--border);
+      color: #475569; font-size: 12px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(0.85)} }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      header { padding: 14px 20px; }
+      .logo-sub { display: none; }
+      .hero { padding: 60px 20px 40px; }
+      section { padding: 60px 20px; }
+      .stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-dot"></div>
+    <div>
+      <div class="logo-text">MIRACLE POS</div>
+      <div class="logo-sub">by Vigilant IT Solution</div>
+    </div>
+  </a>
+  <div class="header-cta">
+    <a href="https://wa.me/+8801XXXXXXXXX?text=I%20want%20to%20know%20more%20about%20Miracle%20POS" target="_blank" class="btn-wa">📲 WhatsApp</a>
+    <a href="https://miracle.vigilantitsolution.com/" target="_blank" class="btn-demo">LIVE DEMO ↗</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span class="hero-badge-dot"></span> ENTERPRISE POS SYSTEM — LIVE IN PRODUCTION</div>
+  <h1>The POS System<br/>Built for Empires</h1>
+  <p class="hero-sub">Miracle POS handles F&B, retail, hotel reservations, fleet, boutiques, and more — all in one unified AI-powered platform. Real-time. Offline-ready. Built for scale.</p>
+  <div class="hero-ctas">
+    <a href="https://miracle.vigilantitsolution.com/" target="_blank" class="btn-primary">🚀 Launch Live Demo</a>
+    <a href="https://wa.me/+8801XXXXXXXXX" target="_blank" class="btn-secondary">Schedule a Walkthrough</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">OPERATIONAL ZONES</div></div>
+    <div class="stat"><div class="stat-num">< 50ms</div><div class="stat-label">TRANSACTION TIME</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">OFFLINE CAPABLE</div></div>
+    <div class="stat"><div class="stat-num">AI</div><div class="stat-label">POWERED INSIGHTS</div></div>
+  </div>
+</div>
+
+<!-- POS ZONES -->
+<section>
+  <div class="section-tag">▸ COVERAGE</div>
+  <h2 class="section-title">Every Vertical.<br/>One Platform.</h2>
+  <p class="section-desc">Miracle POS spans every department of your business — from the restaurant floor to the boutique counter to hotel check-in.</p>
+  <div class="zones-grid">
+    <div class="zone-card">
+      <div class="zone-icon">🍽️</div>
+      <div class="zone-id">Z-06 · Z-29</div>
+      <div class="zone-name">F&B POINT OF SALE</div>
+      <div class="zone-desc">Full-service restaurant POS with table management, KOT printing, split bills, and real-time inventory deduction.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-icon">🛍️</div>
+      <div class="zone-id">Z-27</div>
+      <div class="zone-name">BOUTIQUE & RETAIL</div>
+      <div class="zone-desc">Barcode scanning, product variants, loyalty programs, and end-of-day reconciliation for retail operations.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-icon">🏨</div>
+      <div class="zone-id">Z-05 · Z-19</div>
+      <div class="zone-name">HOTEL FRONT DESK POS</div>
+      <div class="zone-desc">Room charges, folios, check-in/out billing, add-ons, and integration with reservations — all in one screen.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-icon">🚗</div>
+      <div class="zone-id">Z-28</div>
+      <div class="zone-name">FLEET & TRANSPORT POS</div>
+      <div class="zone-desc">Trip billing, fuel tracking, driver assignments, and per-vehicle revenue reporting for transport fleets.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-icon">💆</div>
+      <div class="zone-id">Z-26</div>
+      <div class="zone-name">WELLNESS & SPA POS</div>
+      <div class="zone-desc">Appointment-linked billing, therapist tracking, package redemptions, and tip management for spa & wellness centers.</div>
+    </div>
+    <div class="zone-card">
+      <div class="zone-icon">📦</div>
+      <div class="zone-id">Z-09</div>
+      <div class="zone-name">INVENTORY-LINKED POS</div>
+      <div class="zone-desc">Every sale auto-deducts from live inventory. Real-time BOM costing, wastage audit, and reorder alerts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="section-tag">▸ CAPABILITIES</div>
+  <h2 class="section-title">Enterprise Features.<br/>Zero Compromise.</h2>
+  <p class="section-desc">Every feature you need to run a serious operation — built-in, not bolted-on.</p>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">⚡</div>
+      <div><div class="feature-title">Real-Time Processing</div><div class="feature-desc">Transactions processed in under 50ms. WebSocket sync across all terminals instantly.</div></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📡</div>
+      <div><div class="feature-title">Offline Mode</div><div class="feature-desc">Continue selling even without internet. Syncs automatically when connection restores.</div></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🤖</div>
+      <div><div class="feature-title">AI Sales Intelligence</div><div class="feature-desc">Miracle AI analyzes patterns, flags anomalies, and suggests upsells in real time.</div></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">👥</div>
+      <div><div class="feature-title">Multi-Role Access</div><div class="feature-desc">Cashier, supervisor, manager, and CDO roles with granular permission gates per zone.</div></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📊</div>
+      <div><div class="feature-title">Live Dashboard</div><div class="feature-desc">Revenue, COGS, gross margin, and hourly sales — all visible in real time from any device.</div></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔒</div>
+      <div><div class="feature-title">Audit Trail</div><div class="feature-desc">Every transaction, void, discount, and cash movement is logged immutably with timestamps.</div></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🖨️</div>
+      <div><div class="feature-title">Receipt & KOT Printing</div><div class="feature-desc">Thermal printer support with custom logo, item grouping, and kitchen routing per category.</div></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💳</div>
+      <div><div class="feature-title">Multi-Payment Types</div><div class="feature-desc">Cash, card, mobile banking, room charge, split payment, and credit all supported natively.</div></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📱</div>
+      <div><div class="feature-title">Guest App Integration</div><div class="feature-desc">Guests can order directly from their phone via the Miracle Guest App — orders flow straight to POS.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section>
+  <div class="section-tag">▸ WHY MIRACLE POS</div>
+  <h2 class="section-title">How We Compare</h2>
+  <p class="section-desc">See why enterprises choose Miracle POS over legacy alternatives.</p>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Miracle POS</th>
+        <th>Legacy POS Systems</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Multi-department coverage (F&B, Hotel, Retail, Fleet, Spa)</td><td class="check">✓ All-in-one</td><td class="cross">✗ Separate systems</td></tr>
+      <tr><td>AI-powered anomaly detection & upsells</td><td class="check">✓ Built-in Miracle AI</td><td class="cross">✗ Not available</td></tr>
+      <tr><td>Real-time inventory BOM deduction per sale</td><td class="check">✓ Automatic</td><td class="cross">✗ Manual or add-on</td></tr>
+      <tr><td>Offline operation mode</td><td class="check">✓ Full offline capable</td><td class="cross">✗ Cloud-only</td></tr>
+      <tr><td>Guest mobile app ordering</td><td class="check">✓ Native integration</td><td class="cross">✗ Not supported</td></tr>
+      <tr><td>WhatsApp / SMS notification receipts</td><td class="check">✓ Via WA Gateway</td><td class="cross">✗ Email only</td></tr>
+      <tr><td>Immutable audit trail for all transactions</td><td class="check">✓ Every action logged</td><td class="cross">✗ Partial logging</td></tr>
+      <tr><td>Deployment on your own server / VPS</td><td class="check">✓ Self-hosted option</td><td class="cross">✗ SaaS-only</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready to see it in action?</h2>
+  <p>Get a live walkthrough of Miracle POS running in production — no slides, just the real system.</p>
+  <div class="cta-btns">
+    <a href="https://miracle.vigilantitsolution.com/" target="_blank" class="btn-primary">🚀 Open Live Demo</a>
+    <a href="https://wa.me/+8801XXXXXXXXX?text=I%27d%20like%20a%20Miracle%20POS%20demo" target="_blank" class="btn-wa" style="padding:16px 36px;font-size:12px;border-radius:10px;">📲 WhatsApp Us</a>
+    <a href="https://vigilantitsolution.com" target="_blank" class="btn-secondary">Visit Main Website</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <a href="https://vigilantitsolution.com">Vigilant IT Solution</a> · Powered by Miracle OS · <a href="https://miracle.vigilantitsolution.com">miracle.vigilantitsolution.com</a></p>
+</footer>
+
+</body>
+</html>
